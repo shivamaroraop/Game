@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10112a" />
+    <title>Capstone Campus: 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <section id="startScreen" class="screen start-screen">
+        <div class="scanline"></div>
+        <div class="start-copy">
+          <span class="eyebrow">THAPAR // CAPSTONE SIMULATOR 3D</span>
+          <h1>WHO'S RUNNING<br /><em>THE SHOW?</em></h1>
+          <p>Pick a player, enter the campus, and keep the ICMP portal from becoming a legend for all the wrong reasons.</p>
+        </div>
+        <div class="avatar-picker" id="avatarPicker"></div>
+        <p class="controls-hint"><kbd>WASD</kbd> / <kbd>ARROWS</kbd> move &nbsp; <kbd>E</kbd> chat &nbsp; <kbd>SHIFT</kbd> sprint</p>
+      </section>
+
+      <section id="gameScreen" class="hidden">
+        <canvas id="world"></canvas><div class="vignette"></div>
+        <header class="hud top-hud">
+          <div><span class="eyebrow">LOCATION</span><strong>ICMP COURTYARD</strong></div>
+          <div class="objective"><span class="eyebrow">OBJECTIVE</span><strong id="objectiveText">Talk to the team. Find the actual work.</strong></div>
+          <div class="day-box"><span>DEMO</span><b>10</b><small>DAYS</small></div>
+        </header>
+        <aside class="hud player-card"><div class="portrait" id="portrait">🧑🏽‍💻</div><div><span class="eyebrow">PLAYING AS</span><strong id="playerName">—</strong><div class="focus-meter"><i id="focusBar"></i></div><small>FOCUS <b id="focusCount">50</b>/100</small></div></aside>
+        <div class="hud radar"><span class="eyebrow">TEAM RADAR</span><div class="radar-map"><i class="radar-you"></i><i></i><i></i><i></i><i></i></div><small>◉ YOU &nbsp; · TEAMMATE</small></div>
+        <div class="interact-prompt hidden" id="interactPrompt"><kbd>E</kbd><span>Talk to <b id="nearbyName">teammate</b></span></div><div class="toast hidden" id="toast"></div><div class="crosshair">+</div>
+      </section>
+      <section class="dialogue hidden" id="dialogue" role="dialog" aria-modal="true"><div class="dialogue-card"><div class="speaker-avatar" id="speakerAvatar">🧑🏽‍💻</div><span class="eyebrow" id="speakerRole">TEAMMATE</span><h2 id="speakerName">Name</h2><p id="dialogueLine">Dialogue</p><div class="dialogue-options" id="dialogueOptions"></div></div></section>
+      <section class="fatal-error hidden" id="fatalError" role="alert"><div><span class="eyebrow">STARTUP CHECK</span><h2>3D mode couldn’t start.</h2><p id="fatalErrorText">Your browser needs WebGL support to play this game.</p><button onclick="location.reload()">TRY AGAIN</button></div></section>
+    </main>
+    <script type="module" src="/game.js"></script>
+  </body>
+</html>
